@@ -2,13 +2,32 @@
 
 agentconfig-audit-lite helps with auditing MCP config for secrets and a quick check of the AI agent setup in one project: it lists the MCP server configs and agent rule files it finds, and flags plaintext tokens, `npx`/`uvx` MCP servers with no version pin, and Claude Code settings that don't keep the agent away from `.env` files and migrations. One file, Python 3.9+ standard library only, read-only, MIT.
 
-Need a machine-wide MCP audit, JSON or SARIF, or hidden-Unicode and injection checks? That is the full [AgentConfig Audit](https://py-forge.com/products/agentconfig-audit-mcp-and-rules-scanner?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) ($99, one payment).
+Need a machine-wide MCP audit, JSON or SARIF, or hidden-Unicode and injection checks? That is the full [AgentConfig Audit](https://py-forge.com/products/agentconfig-audit-mcp-and-rules-scanner?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) ($99, one payment).
 
 - Optional `pip install`, or just download the one file. No config, no state, no network calls.
 - Secrets are shown as masked previews only (`ghp_****(40 chars)`), never in full.
 - Flags: `--file`, `--version`. After `pip install`, use `agentconfig-audit-lite` in place of `python3 agentconfig_audit_lite.py`.
 
 ## Demo: MCP config audit in the terminal
+
+
+![Real terminal output of agentconfig-audit-lite — unpinned npx MCP server, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 agentconfig_audit_lite.py /project
+agentconfig-audit-lite 0.1.1: /project
+
+Found 1 agent config / rule file(s):
+  mcp       .cursor/mcp.json
+
+1 finding(s):
+  FAIL  [unpinned-server] .cursor/mcp.json: server 'github' runs `npx github-mcp` with no version pin (pin e.g. pkg@1.2.3 or pkg==1.2.3)
+```
+
+Exit code `1`.
+
 
 ![Real terminal recording: agentconfig-audit-lite finds an unpinned npx MCP server, a plaintext GitHub token (masked) and missing Claude Code deny rules, exits 1; the fixed project passes with exit 0.](docs/demo.gif)
 
@@ -90,7 +109,7 @@ Measured on November 24, 2026 on a shared Linux box (kernel 6.12, x86_64 KVM, 8 
 
 `node_modules`, `.git`, virtualenvs and build dirs are skipped, so a big dependency tree adds almost nothing. For scale, a bare `python3 -c pass` takes a median 9.5 ms on the same box (20 runs); the rest is imports plus the scan. Same script under Python 3.9.25 (5 runs): about 30-32 ms in all three cases. Reproduce with `python3 docs/benchmark.py 20`.
 
-## agentconfig-audit-lite vs AgentConfig Audit
+## Lite vs Pro
 
 agentconfig-audit-lite checks one project dir and prints a plain text list. That's it.
 
@@ -110,7 +129,7 @@ Lite is not a strict subset: it also has Claude Code deny-rule and `bunx` checks
 | Output | Plain text list | Text, JSON or SARIF 2.1.0 |
 | Severity, suggested fix, `--strict` for CI | No | Yes |
 
-Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) ($99, one payment).
+Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agentconfig-audit-lite) ($99, one payment).
 
 ## Tests
 

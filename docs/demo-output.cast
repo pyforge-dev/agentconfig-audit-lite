@@ -1,0 +1,10 @@
+{"version":2,"width":88,"height":11,"timestamp":0,"env":{"TERM":"xterm-256color","SHELL":"/bin/bash"}}
+[0.0,"o","$ python3 agentconfig_audit_lite.py /project\n"]
+[0.05,"o","agentconfig-audit-lite 0.1.1: /project\n"]
+[0.1,"o","\n"]
+[0.15,"o","Found 1 agent config / rule file(s):\n"]
+[0.2,"o","  mcp       .cursor/mcp.json\n"]
+[0.25,"o","\n"]
+[0.3,"o","1 finding(s):\n"]
+[0.35,"o","  FAIL  [unpinned-server] .cursor/mcp.json: server 'github' runs `npx github-mcp` with no version pin (pin e.g. pkg@1.2.3 or pkg==1.2.3)\n"]
+[0.4,"o","[exit 1]\n"]
